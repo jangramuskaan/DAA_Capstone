@@ -1,0 +1,16 @@
+Category,Size,Metric_1,Value_1,Metric_2,Value_2,Metric_3,Value_3
+Sorting,50,MergeSort_ms,0.273,QuickSort_ms,0.169,InsertionSort_ms,0.27
+Sorting,150,MergeSort_ms,1.095,QuickSort_ms,0.506,InsertionSort_ms,3.38
+Sorting,300,MergeSort_ms,4.75,QuickSort_ms,1.625,InsertionSort_ms,14.888
+Sorting,600,MergeSort_ms,6.521,QuickSort_ms,3.659,InsertionSort_ms,61.208
+Sorting,1000,MergeSort_ms,11.497,QuickSort_ms,6.125,InsertionSort_ms,165.936
+Knapsack,"n=20,W=250",2D_DP_ms,1.313,1D_DP_ms,1.538,,
+Knapsack,"n=50,W=250",2D_DP_ms,3.493,1D_DP_ms,3.658,,
+Knapsack,"n=100,W=250",2D_DP_ms,5.522,1D_DP_ms,5.848,,
+Knapsack,"n=200,W=250",2D_DP_ms,12.748,1D_DP_ms,9.556,,
+Knapsack,"n=300,W=250",2D_DP_ms,19.142,1D_DP_ms,15.211,,
+Routing,V=10,Dijkstra_ms,0.275,NN_TSP_km,103.88,2Opt_km,103.88
+Routing,V=20,Dijkstra_ms,1.893,NN_TSP_km,302.92,2Opt_km,277.97
+Routing,V=40,Dijkstra_ms,4.179,NN_TSP_km,488.42,2Opt_km,470.32
+Routing,V=60,Dijkstra_ms,8.788,NN_TSP_km,831.84,2Opt_km,694.98
+Routing,V=80,Dijkstra_ms,16.116,NN_TSP_km,989.87,2Opt_km,857.83

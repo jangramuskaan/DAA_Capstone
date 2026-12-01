@@ -1,0 +1,114 @@
+==================================================================================
+MINI-COURIER PLANNER - EXECUTION REPORT
+Course: Design & Analysis of Algorithms (ETCCDA302) | K.R. Mangalam University
+Student: Aman Saklani | Roll No: 2501410042 | Faculty: Dr. Shweta Agarwal
+==================================================================================
+Scenario         : Gurugram Metro Courier Dispatch (Medium)
+Depot Node       : DEP (Sohna Road Hub)
+Vehicle Capacity : 40 kg
+Graph Size       : 12 vertices, 19 edges
+Total Parcels    : 16
+
+[PHASE 2A] PARCEL PRIORITIZATION (MERGE SORT)
+----------------------------------------------------------------------------------
+Rank  ID      Dest   Wt(kg)  Val    Deadline  Prio  Density  Description
+1     G01     Z8     5       95     2h        5     19.00    Fintech Hardware
+2     G12     Z8     3       55     2h        5     18.33    Encrypted Drive
+3     G04     Z6     4       65     2h        5     16.25    Passport Express
+4     G16     Z4     2       36     3h        4     18.00    SIM Batch
+5     G07     Z5     3       48     3h        4     16.00    Contract Folder
+6     G06     Z9     8       105    3h        4     13.12    Switch Rack
+7     G09     Z7     5       78     4h        4     15.60    Biometric Kit
+8     G02     Z4     7       80     4h        4     11.43    Diagnostic Samples
+9     G11     Z11    6       68     4h        3     11.33    Pharma Cold-Pack
+10    G14     Z9     4       52     5h        3     13.00    Optical Transceiver
+11    G05     Z2     6       58     5h        3     9.67     POS Terminal
+12    G03     Z10    12      110    6h        3     9.17     CNC Controller
+13    G10     Z1     4       42     7h        2     10.50    Retail Apparel
+14    G08     Z3     9       72     8h        2     8.00     Printer Cartridges
+15    G13     Z5     10      90     9h        2     9.00     Display Monitor
+16    G15     Z6     7       64     10h       1     9.14     Catalog Boxes
+Sorting Runtime  : 0.0862 ms
+
+[PHASE 2B] OPTIMAL PACKING PLAN (0/1 KNAPSACK DYNAMIC PROGRAMMING)
+----------------------------------------------------------------------------------
+Selected Parcels : 9 / 16
+Total Weight     : 40 / 40 kg (100.0% utilized)
+Total Value      : 602
+Loaded Manifest  :
+  - G01 -> Z8 (Cyber City) | wt=5 kg | val=95 | deadline=2h | prio=5
+  - G12 -> Z8 (Cyber City) | wt=3 kg | val=55 | deadline=2h | prio=5
+  - G04 -> Z6 (HUDA City Centre) | wt=4 kg | val=65 | deadline=2h | prio=5
+  - G16 -> Z4 (Sector 56) | wt=2 kg | val=36 | deadline=3h | prio=4
+  - G07 -> Z5 (Golf Course Rd) | wt=3 kg | val=48 | deadline=3h | prio=4
+  - G06 -> Z9 (Udyog Vihar) | wt=8 kg | val=105 | deadline=3h | prio=4
+  - G09 -> Z7 (IFFCO Chowk) | wt=5 kg | val=78 | deadline=4h | prio=4
+  - G11 -> Z11 (Vatika City) | wt=6 kg | val=68 | deadline=4h | prio=3
+  - G14 -> Z9 (Udyog Vihar) | wt=4 kg | val=52 | deadline=5h | prio=3
+Deferred Parcels :
+  - G02 -> Z4 | wt=7 kg | val=80 | deadline=4h
+  - G05 -> Z2 | wt=6 kg | val=58 | deadline=5h
+  - G03 -> Z10 | wt=12 kg | val=110 | deadline=6h
+  - G10 -> Z1 | wt=4 kg | val=42 | deadline=7h
+  - G08 -> Z3 | wt=9 kg | val=72 | deadline=8h
+  - G13 -> Z5 | wt=10 kg | val=90 | deadline=9h
+  - G15 -> Z6 | wt=7 kg | val=64 | deadline=10h
+Knapsack Runtime : 0.1834 ms
+
+DP Table Preview (rows = sorted items, cols = capacity in kg):
+Item / Cap       |     0     2     4     6     8    10    12    14    16    18    20    22    24    26    28    30    32    34    36    38    40
+------------------------------------------------------------------------------------------------------------------------------------------------
+0 (None)         |     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+1:G01(w=5)       |     0     0     0    95    95    95    95    95    95    95    95    95    95    95    95    95    95    95    95    95    95
+2:G12(w=3)       |     0     0    55    95   150   150   150   150   150   150   150   150   150   150   150   150   150   150   150   150   150
+3:G04(w=4)       |     0     0    65    95   150   160   215   215   215   215   215   215   215   215   215   215   215   215   215   215   215
+4:G16(w=2)       |     0    36    65   101   150   186   215   251   251   251   251   251   251   251   251   251   251   251   251   251   251
+5:G07(w=3)       |     0    36    65   103   150   186   215   251   263   299   299   299   299   299   299   299   299   299   299   299   299
+6:G06(w=8)       |     0    36    65   103   150   186   215   251   263   299   320   356   368   404   404   404   404   404   404   404   404
+7:G09(w=5)       |     0    36    65   103   150   186   215   251   276   312   341   377   381   417   446   482   482   482   482   482   482
+8:G02(w=7)       |     0    36    65   103   150   186   215   251   276   312   341   377   381   417   446   482   484   514   526   562   562
+9:G11(w=6)       |     0    36    65   103   150   186   215   251   276   312   341   377   381   417   446   482   485   514   550   562   582
+10:G14(w=4)      |     0    36    65   103   150   186   215   251   276   312   341   377   393   429   446   482   498   534   550   566   602
+11:G05(w=6)      |     0    36    65   103   150   186   215   251   276   312   341   377   393   429   446   482   498   534   550   566   602
+12:G03(w=12)     |     0    36    65   103   150   186   215   251   276   312   341   377   393   429   446   482   498   534   550   566   602
+13:G10(w=4)      |     0    36    65   103   150   186   215   251   276   312   341   377   393   429   446   482   498   534   550   576   602
+14:G08(w=9)      |     0    36    65   103   150   186   215   251   276   312   341   377   393   429   446   482   498   534   550   576   602
+15:G13(w=10)     |     0    36    65   103   150   186   215   251   276   312   341   377   393   429   446   482   498   534   550   576   602
+16:G15(w=7)      |     0    36    65   103   150   186   215   251   276   312   341   377   393   429   446   482   498   534   550   576   602
+
+[PHASE 3] ROUTE MAKER (DIJKSTRA SHORTEST PATHS + NEAREST-NEIGHBOR TSP)
+----------------------------------------------------------------------------------
+Delivery Stops   : Z8, Z6, Z4, Z5, Z9, Z7, Z11
+
+All-Pairs Shortest Distance Matrix (km) among Active Stops:
+From/To      DEP      Z8      Z6      Z4      Z5      Z9      Z7     Z11
+DEP          0.0    18.4    11.4     8.3    12.7    17.7    14.5     4.5
+Z8          18.4     0.0     7.0    10.6     6.2     4.0     3.9    14.4
+Z6          11.4     7.0     0.0     5.2     4.1     6.3     3.1     9.0
+Z4           8.3    10.6     5.2     0.0     4.4    11.5     8.3     3.8
+Z5          12.7     6.2     4.1     4.4     0.0    10.2     7.2     8.2
+Z9          17.7     4.0     6.3    11.5    10.2     0.0     3.2    15.3
+Z7          14.5     3.9     3.1     8.3     7.2     3.2     0.0    12.1
+Z11          4.5    14.4     9.0     3.8     8.2    15.3    12.1     0.0
+
+Nearest-Neighbor TSP Tour:
+  Stop Sequence  : DEP -> Z11 -> Z4 -> Z5 -> Z6 -> Z7 -> Z9 -> Z8 -> DEP
+  Road Traversal : DEP -> Z11 -> Z4 -> Z5 -> Z6 -> Z7 -> Z9 -> Z8 -> Z7 -> Z6 -> Z2 -> Z1 -> DEP
+  Leg Breakdown  :
+    Leg 1: DEP -> Z11 (4.5 km via DEP -> Z11)
+    Leg 2: Z11 -> Z4 (3.8 km via Z11 -> Z4)
+    Leg 3: Z4 -> Z5 (4.4 km via Z4 -> Z5)
+    Leg 4: Z5 -> Z6 (4.1 km via Z5 -> Z6)
+    Leg 5: Z6 -> Z7 (3.1 km via Z6 -> Z7)
+    Leg 6: Z7 -> Z9 (3.2 km via Z7 -> Z9)
+    Leg 7: Z9 -> Z8 (4.0 km via Z9 -> Z8)
+    Leg 8: Z8 -> DEP (18.4 km via Z8 -> Z7 -> Z6 -> Z2 -> Z1 -> DEP)
+Total NN Route Distance   : 45.50 km
+2-Opt Refined Sequence    : DEP -> Z11 -> Z4 -> Z5 -> Z8 -> Z9 -> Z7 -> Z6 -> DEP
+2-Opt Refined Distance    : 40.60 km
+Dijkstra Runtime          : 0.4442 ms
+Nearest-Neighbor Runtime  : 0.0526 ms
+2-Opt Refinement Runtime  : 0.1018 ms
+
+TOTAL END-TO-END PIPELINE RUNTIME: 1.0321 ms
+==================================================================================

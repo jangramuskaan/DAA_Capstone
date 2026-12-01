@@ -1,0 +1,35 @@
+{
+  "scenario_name": "Small Campus & Local Sector Trace",
+  "depot": "D",
+  "vehicle_capacity": 15,
+  "directed": false,
+  "nodes": [
+    { "id": "D", "name": "KRMU Central Depot", "x": 2.0, "y": 2.0 },
+    { "id": "A", "name": "Sohna Hub", "x": 5.5, "y": 4.0 },
+    { "id": "B", "name": "Sector 49", "x": 8.0, "y": 1.5 },
+    { "id": "C", "name": "Badshahpur", "x": 10.5, "y": 5.5 },
+    { "id": "E", "name": "Cyber Park", "x": 6.0, "y": 8.0 },
+    { "id": "F", "name": "Golf Course Ext", "x": 11.5, "y": 9.0 }
+  ],
+  "edges": [
+    { "u": "D", "v": "A", "weight": 4 },
+    { "u": "D", "v": "B", "weight": 7 },
+    { "u": "A", "v": "B", "weight": 3 },
+    { "u": "A", "v": "E", "weight": 5 },
+    { "u": "A", "v": "C", "weight": 6 },
+    { "u": "B", "v": "C", "weight": 4 },
+    { "u": "C", "v": "F", "weight": 4 },
+    { "u": "E", "v": "F", "weight": 6 },
+    { "u": "E", "v": "C", "weight": 5 }
+  ],
+  "parcels": [
+    { "parcel_id": "P01", "destination": "A", "weight": 4, "value": 45, "deadline_hours": 2, "priority": 5, "description": "Medical Kit" },
+    { "parcel_id": "P02", "destination": "C", "weight": 6, "value": 70, "deadline_hours": 4, "priority": 4, "description": "Laptop Spare" },
+    { "parcel_id": "P03", "destination": "B", "weight": 3, "value": 30, "deadline_hours": 2, "priority": 4, "description": "Legal Docs" },
+    { "parcel_id": "P04", "destination": "F", "weight": 7, "value": 85, "deadline_hours": 6, "priority": 3, "description": "Lab Hardware" },
+    { "parcel_id": "P05", "destination": "E", "weight": 5, "value": 55, "deadline_hours": 3, "priority": 5, "description": "Server SSD" },
+    { "parcel_id": "P06", "destination": "C", "weight": 2, "value": 24, "deadline_hours": 5, "priority": 2, "description": "Books Bundle" },
+    { "parcel_id": "P07", "destination": "B", "weight": 4, "value": 42, "deadline_hours": 8, "priority": 1, "description": "Office Supplies" },
+    { "parcel_id": "P08", "destination": "E", "weight": 3, "value": 38, "deadline_hours": 3, "priority": 4, "description": "Router Unit" }
+  ]
+}

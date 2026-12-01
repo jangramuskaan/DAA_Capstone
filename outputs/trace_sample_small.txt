@@ -1,0 +1,80 @@
+==================================================================================
+MINI-COURIER PLANNER - EXECUTION REPORT
+Course: Design & Analysis of Algorithms (ETCCDA302) | K.R. Mangalam University
+Student: Aman Saklani | Roll No: 2501410042 | Faculty: Dr. Shweta Agarwal
+==================================================================================
+Scenario         : Small Campus & Local Sector Trace
+Depot Node       : D (KRMU Central Depot)
+Vehicle Capacity : 15 kg
+Graph Size       : 6 vertices, 9 edges
+Total Parcels    : 8
+
+[PHASE 2A] PARCEL PRIORITIZATION (MERGE SORT)
+----------------------------------------------------------------------------------
+Rank  ID      Dest   Wt(kg)  Val    Deadline  Prio  Density  Description
+1     P01     A      4       45     2h        5     11.25    Medical Kit
+2     P03     B      3       30     2h        4     10.00    Legal Docs
+3     P05     E      5       55     3h        5     11.00    Server SSD
+4     P08     E      3       38     3h        4     12.67    Router Unit
+5     P02     C      6       70     4h        4     11.67    Laptop Spare
+6     P06     C      2       24     5h        2     12.00    Books Bundle
+7     P04     F      7       85     6h        3     12.14    Lab Hardware
+8     P07     B      4       42     8h        1     10.50    Office Supplies
+Sorting Runtime  : 0.0564 ms
+
+[PHASE 2B] OPTIMAL PACKING PLAN (0/1 KNAPSACK DYNAMIC PROGRAMMING)
+----------------------------------------------------------------------------------
+Selected Parcels : 3 / 8
+Total Weight     : 15 / 15 kg (100.0% utilized)
+Total Value      : 179
+Loaded Manifest  :
+  - P02 -> C (Badshahpur) | wt=6 kg | val=70 | deadline=4h | prio=4
+  - P06 -> C (Badshahpur) | wt=2 kg | val=24 | deadline=5h | prio=2
+  - P04 -> F (Golf Course Ext) | wt=7 kg | val=85 | deadline=6h | prio=3
+Deferred Parcels :
+  - P01 -> A | wt=4 kg | val=45 | deadline=2h
+  - P03 -> B | wt=3 kg | val=30 | deadline=2h
+  - P05 -> E | wt=5 kg | val=55 | deadline=3h
+  - P08 -> E | wt=3 kg | val=38 | deadline=3h
+  - P07 -> B | wt=4 kg | val=42 | deadline=8h
+Knapsack Runtime : 0.0575 ms
+
+DP Table Preview (rows = sorted items, cols = capacity in kg):
+Item / Cap       |     0     1     2     3     4     5     6     7     8     9    10    11    12    13    14    15
+------------------------------------------------------------------------------------------------------------------
+0 (None)         |     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+1:P01(w=4)       |     0     0     0     0    45    45    45    45    45    45    45    45    45    45    45    45
+2:P03(w=3)       |     0     0     0    30    45    45    45    75    75    75    75    75    75    75    75    75
+3:P05(w=5)       |     0     0     0    30    45    55    55    75    85   100   100   100   130   130   130   130
+4:P08(w=3)       |     0     0     0    38    45    55    68    83    93   100   113   123   138   138   138   168
+5:P02(w=6)       |     0     0     0    38    45    55    70    83    93   108   115   125   138   153   163   170
+6:P06(w=2)       |     0     0    24    38    45    62    70    83    94   108   117   132   139   153   163   177
+7:P04(w=7)       |     0     0    24    38    45    62    70    85    94   109   123   132   147   155   168   179
+8:P07(w=4)       |     0     0    24    38    45    62    70    85    94   109   123   132   147   155   168   179
+
+[PHASE 3] ROUTE MAKER (DIJKSTRA SHORTEST PATHS + NEAREST-NEIGHBOR TSP)
+----------------------------------------------------------------------------------
+Delivery Stops   : C, F
+
+All-Pairs Shortest Distance Matrix (km) among Active Stops:
+From/To        D       C       F
+D            0.0    10.0    14.0
+C           10.0     0.0     4.0
+F           14.0     4.0     0.0
+
+Nearest-Neighbor TSP Tour:
+  Stop Sequence  : D -> C -> F -> D
+  Road Traversal : D -> A -> C -> F -> C -> A -> D
+  Leg Breakdown  :
+    Leg 1: D -> C (10.0 km via D -> A -> C)
+    Leg 2: C -> F (4.0 km via C -> F)
+    Leg 3: F -> D (14.0 km via F -> C -> A -> D)
+Total NN Route Distance   : 28.00 km
+2-Opt Refined Sequence    : D -> C -> F -> D
+2-Opt Refined Distance    : 28.00 km
+Dijkstra Runtime          : 0.0805 ms
+Nearest-Neighbor Runtime  : 0.0126 ms
+2-Opt Refinement Runtime  : 0.0025 ms
+
+TOTAL END-TO-END PIPELINE RUNTIME: 0.3024 ms
+==================================================================================
